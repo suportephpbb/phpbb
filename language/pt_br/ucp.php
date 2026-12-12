@@ -661,6 +661,7 @@ $lang = array_merge($lang, array(
 	), 
 
 	'GROUPS_EXPLAIN'	=> 'Os grupos de usuários permitem aos administradores gerenciarem melhor os seus usuários. De maneira comum, você será colocado em um grupo específico, e este será o seu grupo padrão. Este grupo define como você será exibido aos demais usuários, por exemplo, a cor de seu nome de usuário, avatar, rank, etc. Dependendo das permissões concedidas pelo administrador, você poderá alterar o seu grupo padrão. Você também pode ser inserido ou ter a liberdade para inscrever-se em outros grupos. Alguns grupos podem lhe conceder permissões extras para ver o conteúdo ou aumentar as suas capacidades em outras áreas.', 
+	'GROUPS_MANAGE_EXPLAIN'	=> 'Os líderes de grupo podem alterar os detalhes de seus grupos de usuários, como nome, descrição, cor, rank ou avatar, além de adicionar, remover ou aprovar membros. Dependendo das suas permissões, algumas dessas opções podem não estar disponíveis.',
 	'GROUP_LEADER'		=> 'Líderes', 
 	'GROUP_MEMBER'		=> 'Membros', 
 	'GROUP_PENDING'		=> 'Membros pendentes', 

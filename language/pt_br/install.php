@@ -233,6 +233,9 @@ $lang = array_merge($lang, array(
 	'SERVER_CONFIG'				=> 'Configuração do servidor',
 	'SCRIPT_PATH'				=> 'Pasta do sistema',
 	'SCRIPT_PATH_EXPLAIN'		=> 'A pasta onde os arquivos do phpBB estão localizados em seu servidor, ex. <samp>/phpBB3</samp>.',
+
+	// Errors
+	'INST_ERR_MISSING_SERVER_NAME'	=> 'Você deve especificar um nome de domínio.',
 ));
 
 // Default database schema entries...

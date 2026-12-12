@@ -120,6 +120,7 @@ $lang = array_merge($lang, array(
 		2	=> '%d mensagens',
 	),
 	'VIEW_UNREAD_POST'		=> 'Primeira mensagem não lida',
+	'VOTE_ALREADY_CAST'		=> 'Você já votou nesta enquete.',
 	'VOTE_SUBMITTED'		=> 'O seu voto foi registrado.',
 	'VOTE_CONVERTED'        => 'Mudanças de voto não são permitidas para enquetes convertidas.',
 
