@@ -1,0 +1,66 @@
+name: Release Language Pack
+
+on:
+  push:
+    tags:
+      - '3.3.*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versão do phpBB'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build & Publish Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve version and package name
+        id: meta
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            RAW_VERSION="${INPUT_VERSION}"
+          else
+            RAW_VERSION="${GITHUB_REF_NAME}"
+          fi
+
+          VERSION="${RAW_VERSION#release-}"
+          VERSION="${VERSION#v}"
+          VERSION_UNDERSCORE="${VERSION//./_}"
+          PACKAGE_NAME="brazilian_portuguese_${VERSION_UNDERSCORE}"
+
+          echo "tag=${RAW_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "package_name=${PACKAGE_NAME}" >> "$GITHUB_OUTPUT"
+
+      - name: Build release archive
+        env:
+          PACKAGE_NAME: ${{ steps.meta.outputs.package_name }}
+        run: |
+          mkdir -p "dist/${PACKAGE_NAME}"
+          cp -r ext language styles "dist/${PACKAGE_NAME}/"
+
+          cd dist
+          zip -r "${PACKAGE_NAME}.zip" "${PACKAGE_NAME}"
+          unzip -l "${PACKAGE_NAME}.zip"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          PACKAGE_NAME: ${{ steps.meta.outputs.package_name }}
+        run: |
+          gh release create "${TAG}" "dist/${PACKAGE_NAME}.zip" \
+            --title "Português Brasileiro para phpBB ${VERSION}" \
+            --generate-notes

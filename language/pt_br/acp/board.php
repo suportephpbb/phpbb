@@ -357,7 +357,8 @@ $lang = array_merge($lang, array(
 	'COOKIE_DOMAIN'			=> 'Domínio do cookie',
 	'COOKIE_DOMAIN_EXPLAIN'	=> 'Na maioria dos casos, o domínio do cookie é opcional. Deixe em branco se você tiver quaisquer dúvidas.<br><br>No entanto, se seu fórum é integrado com outro software ou está hospedado em vários domínios, você vai precisar determinar o domínio do cookie. Se você tiver algo como <i>exemple.com</i> e <i>forums.exemple.com</i> ou <i>forums.exemple.com</i> e <i>blog.exemple.com</i>. Exclua os subdomínios para manter apenas o domínio comum, <i>exemple.com</i>. Em seguida, basta adicionar um ponto antes do domínio comum e o cookie será semelhante com .example.com (repare no ponto no início).',
 	'COOKIE_NAME'			=> 'Nome do cookie',
-	'COOKIE_NAME_EXPLAIN'	=> 'A escolha do nome é inteiramente livre, tente ser original. Sempre que as configurações de cookie são alteradas, você também deve alterar o nome do cookie.',
+	'COOKIE_NAME_EXPLAIN'	=> 'A escolha do nome é inteiramente livre, tente ser original. Ele pode conter apenas caracteres alfanuméricos, sublinhados e hifens. Sempre que as configurações de cookie são alteradas, você também deve alterar o nome do cookie.',
+	'COOKIE_NAME_INVALID'	=> 'O nome do cookie pode conter apenas caracteres alfanuméricos, sublinhados e hifens.',
 	'COOKIE_NOTICE'				=> 'Informações sobre cookies',
 	'COOKIE_NOTICE_EXPLAIN'		=> 'Se esta opção for ativada, as informações sobre o uso de cookies será exibida aos usuários ao visitar o fórum. Esta informação é um requisito legal em alguns países, dependendo do conteúdo e extensões habilitado no seu fórum.',
 	'COOKIE_PATH'			=> 'Caminho do cookie',
@@ -447,7 +448,7 @@ $lang = array_merge($lang, array(
 	'AUTH_PROVIDER_OAUTH_TITLE'					=> 'OAuth',
 	'AUTH_PROVIDER_OAUTH_SECRET'				=> 'Chave Secreta',
 
-	'APACHE_SETUP_BEFORE_USE'	=> 'Você tem que configurar a autenticação no Apache antes de selecionar este método de autenticação. O nome de usuário que você utiliza para a autenticação Apache tem de ser o mesmo que o seu nome de usuário no phpBB. A autenticação Apache pode apenas ser utilizada com o mod_php (não com uma versão CGI).',
+	'APACHE_SETUP_BEFORE_USE'	=> 'Você precisa configurar a autenticação do servidor web antes de alterar o phpBB para este método de autenticação. O servidor web deve fornecer o nome de usuário autenticado em REMOTE_USER e todo o fórum deve estar protegido por ela. Lembre-se de que o nome de usuário utilizado na autenticação do servidor web deve ser o mesmo do seu usuário no phpBB.',
 
 	'LDAP'						=> 'LDAP',
 	'LDAP_DN'					=> 'LDAP base <var>dn</var>', 
@@ -493,7 +494,7 @@ $lang = array_merge($lang, array(
 	'SERVER_NAME'				=> 'Nome do servidor', 
 	'SERVER_NAME_EXPLAIN'		=> 'O nome do domínio onde este fórum está executando (por exemplo: <samp>example.com</samp>).',
 	'SERVER_PORT'				=> 'Porta do servidor', 
-	'SERVER_PORT_EXPLAIN'		=> 'A porta em que o seu servidor está executando, normalmente 80. Altere somente se for diferente.',
+	'SERVER_PORT_EXPLAIN'		=> 'A porta em que o seu servidor está executando (ex.: "443" com <em>https</em> ou "80" com <em>http</em>). Altere somente se for diferente.',
 	'SERVER_PROTOCOL'			=> 'Protocolo do servidor', 
 	'SERVER_PROTOCOL_EXPLAIN'	=> 'Será utilizado como o protocolo do servidor se essa configuração for forçada. Se vazio ou não forçado, o protocolo será determinado pelas configurações de segurança do cookie (<samp>http://</samp> ou <samp>https://</samp>).',
 	'SERVER_URL_SETTINGS'		=> 'Configurações da URL do servidor', 

@@ -135,6 +135,7 @@ $lang = array_merge($lang, array(
 	'USERNAME_BEGINS_WITH'	=> 'Nomes de usuários que iniciem com',
 	'USER_ADMIN'			=> 'Administrar usuário',
 	'USER_BAN'				=> 'Banir',
+	'USER_BANNED'			=> 'Banido',
 	'USER_FORUM'			=> 'Estatísticas do usuário',
 	'USER_LAST_REMINDED'	=> array(
 		0		=> 'Nenhum lembrete enviado atualmente',
